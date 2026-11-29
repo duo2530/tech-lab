@@ -89,9 +89,9 @@ sequenceDiagram
 
 ## 5. 实际结果
 
-数据来自 [docs/logs/](logs/) 下的真实运行日志。
+数据来自本机真实运行 `mvn test` 的控制台输出（日志目录 `docs/logs/` 已被 `.gitignore` 忽略，不入库；复现命令见 README）。
 
-### 5.1 路由（19 个用例全部通过，见 `mvn-test-run2.log`、`mvn-test-run3.log`）
+### 5.1 路由（19 个用例全部通过）
 
 | 交换机 | routing key / headers | 实际收到消息的队列 |
 |---|---|---|
@@ -113,7 +113,7 @@ sequenceDiagram
 
 Headers 用例发布时故意带上 routing key `order.paid`，结果不受其影响。
 
-### 5.2 下游延迟对照（两次完整运行）
+### 5.2 下游延迟对照（两次完整运行，run2、run3）
 
 | 指标 | run2 | run3 |
 |---|---|---|
@@ -129,11 +129,11 @@ Headers 用例发布时故意带上 routing key `order.paid`，结果不受其�
 
 ### 5.3 发布成功不等于业务成功
 
-故障注入用例中，下单调用没有抛异常，Broker 也返回 ack，但积分消费者实际失败：通知记录为 SUCCESS，积分记录为 FAILED。日志见 `mvn-test-run2.log` 中的 `[fault]` 行与积分的 `FAILED` 警告。
+故障注入用例中，下单调用没有抛异常，Broker 也返回 ack，但积分消费者实际失败：通知记录为 SUCCESS，积分记录为 FAILED。测试输出中有 `[fault]` 行，积分消费者另有 `FAILED` 警告。
 
 ## 6. 过程中发现的问题
 
-首次运行（`mvn-test-run1.log`）异步测试 2 个失败：`SimpleMessageConverter only supports String, byte[] and Serializable payloads`。原因是 Spring Boot 3.0.5 不会自动为 `RabbitTemplate` 配置 JSON 转换器，需要声明 `MessageConverter` Bean。补充 `MessageConverterConfig` 后通过。同次运行中路由的 19 个用例已通过。
+首次运行异步测试 2 个失败：`SimpleMessageConverter only supports String, byte[] and Serializable payloads`。原因是 Spring Boot 3.0.5 不会自动为 `RabbitTemplate` 配置 JSON 转换器，需要声明 `MessageConverter` Bean。补充 `MessageConverterConfig` 后通过。同次运行中路由的 19 个用例已通过。
 
 ## 7. 结论
 

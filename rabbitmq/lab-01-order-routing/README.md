@@ -3,7 +3,6 @@
 验证 RabbitMQ 四类交换机（Direct / Fanout / Topic / Headers）的路由行为，并对比“同步调用下游”与“异步发布事件”的下单耗时。
 
 - 实验报告（架构图、时序图、实际结果、结论）：[docs/experiment-report.md](docs/experiment-report.md)
-- 测试运行日志：[docs/logs/](docs/logs/)
 - 路线图：[../README.md](../README.md)
 
 ## 环境
@@ -60,5 +59,5 @@ lab-01-order-routing/
 │   └── AsyncDecouplingTest.java
 └── docs/
     ├── experiment-report.md
-    └── logs/
+    └── logs/          本地运行日志（已 gitignore，不入库）
 ```

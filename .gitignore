@@ -34,3 +34,6 @@ build/
 ### Mac OS ###
 .DS_Store
 
+
+### RabbitMQ lab logs ###
+rabbitmq/*/docs/logs/

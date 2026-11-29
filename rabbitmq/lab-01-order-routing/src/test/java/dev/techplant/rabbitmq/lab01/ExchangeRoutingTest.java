@@ -64,6 +64,10 @@ class ExchangeRoutingTest {
 
     // ---------------- Fanout ----------------
 
+    static Stream<String> fanoutKeys() {
+        return Stream.of("", "order.paid", "anything.at.all");
+    }
+
     @ParameterizedTest(name = "fanout key=''{0}'' -> 全部已绑定队列")
     @MethodSource("fanoutKeys")
     void fanout(String routingKey) {
@@ -71,10 +75,6 @@ class ExchangeRoutingTest {
         // 匹配：忽略 routing key，所有已绑定队列都收到；不匹配：未绑定的队列收不到
         assertReceived("fanout", routingKey, FANOUT_QUEUES,
                 Set.of(FANOUT_NOTIFY_Q, FANOUT_POINTS_Q, FANOUT_AUDIT_Q));
-    }
-
-    static Stream<String> fanoutKeys() {
-        return Stream.of("", "order.paid", "anything.at.all");
     }
 
     // ---------------- Topic ----------------
